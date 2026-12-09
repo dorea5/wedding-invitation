@@ -33,7 +33,8 @@
       <p class="gate__top-kicker" data-gate-item>Save the Date</p>
       <h2 class="gate__couple" data-gate-item>Myriame &amp; Youssef</h2>
 
-      <button type="button" class="envelope-trigger" id="openEnvelope" aria-label="Cliquer pour ouvrir l'enveloppe">
+     <button type="button" class="envelope-trigger" id="openBtn" aria-label="Cliquer pour ouvrir l'enveloppe">
+        <span class="envelope-trigger__card" aria-hidden="true"></span>
         <img
           src="img/enveloppe-roses.png"
           alt="Enveloppe d'invitation Myriame et Youssef"
@@ -46,7 +47,7 @@
   </div>
 
   <!-- 2. VOILAGES & LANTERNES D'OUVERTURE -->
-  <div class="stage" aria-hidden="true">
+  <div class="stage" id="stage" aria-hidden="true">
     <div class="voilage voilage--left"></div>
     <div class="voilage voilage--right"></div>
     <div class="lantern lantern--left"></div>
@@ -58,7 +59,7 @@
 
     <!-- 3. HERO ANIMÉ -->
     <section class="hero" id="hero">
-      <div class="hero__frame" data-parallax>
+      <div class="hero__frame" data-parallax="0.12">
         <div class="hero__art">
           <img
             src="img/hero.webp"
@@ -72,11 +73,11 @@
       <div class="hero__scrim" aria-hidden="true"></div>
 
       <div class="hero__copy">
-        <p class="hero__eyebrow" data-split="trk">Save the Date</p>
+        <p class="hero__eyebrow" data-letters>Save the Date</p>
         <h1 class="hero__names">
-          <span class="hero__name" data-split>Myriame</span>
+          <span class="hero__name" data-letters-script>Myriame</span>
           <span class="hero__amp">&amp;</span>
-          <span class="hero__name" data-split>Youssef</span>
+          <span class="hero__name" data-letters-script>Youssef</span>
         </h1>
         <p class="hero__subline">29, 30 &amp; 31 Octobre 2027 &bull; Monastir</p>
       </div>
@@ -98,22 +99,22 @@
 
         <ul class="clock" aria-label="Compte à rebours jusqu'au mariage">
           <li class="clock__unit">
-            <span class="clock__val" id="cd-days" data-cd="days">323</span>
+            <span class="clock__val" data-unit="days">00</span>
             <span class="clock__label">JOURS</span>
           </li>
           <li class="clock__sep" aria-hidden="true">:</li>
           <li class="clock__unit">
-            <span class="clock__val" id="cd-hours" data-cd="hours">01</span>
+            <span class="clock__val" data-unit="hours">00</span>
             <span class="clock__label">HEURES</span>
           </li>
           <li class="clock__sep" aria-hidden="true">:</li>
           <li class="clock__unit">
-            <span class="clock__val" id="cd-minutes" data-cd="minutes">15</span>
+            <span class="clock__val" data-unit="minutes">00</span>
             <span class="clock__label">MINUTES</span>
           </li>
           <li class="clock__sep" aria-hidden="true">:</li>
           <li class="clock__unit">
-            <span class="clock__val" id="cd-seconds" data-cd="seconds">46</span>
+            <span class="clock__val" data-unit="seconds">00</span>
             <span class="clock__label">SECONDES</span>
           </li>
         </ul>
