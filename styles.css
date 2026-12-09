@@ -481,7 +481,12 @@ body.is-open .page {
   z-index: 2;
   background:
     radial-gradient(78% 66% at 50% 48%, rgba(36, 28, 18, .32), transparent 74%),
-    linear-gradient(180deg, rgba(30, 24, 16, .32), transparent 38%, rgba(30, 24, 16, .48));
+    linear-gradient(180deg,
+      rgba(30, 24, 16, .32) 0%,
+      transparent 34%,
+      rgba(30, 24, 16, .22) 66%,
+      rgba(245, 243, 238, .55) 84%,
+      #F5F3EE 100%);
 }
 
 .hero__copy {
@@ -771,7 +776,7 @@ body.is-open .ch--trk {
 
 .plato-img {
   display: block;
-  width: min(460px, 88vw);
+  width: min(440px, 76vw);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 12px 24px rgba(47, 50, 41, 0.08));
@@ -792,7 +797,7 @@ body.is-open .ch--trk {
   }
 
   .plato-img {
-    width: 90vw;
+    width: 50vw;
   }
 }
 
