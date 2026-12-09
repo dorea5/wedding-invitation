@@ -507,21 +507,9 @@ body.is-open .page {
     linear-gradient(180deg, rgba(30, 24, 16, .32), transparent 38%, rgba(30, 24, 16, .48));
 }
 
-.hero__seam {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  z-index: 3;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .55) 22%, rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, .4) 80%, transparent);
-  transform-origin: 50% 100%;
-  scale: 1 0;
-  transition: scale 1.4s var(--ease) 1.2s;
-}
-
+.hero__seam,
 body.is-open .hero__seam {
-  scale: 1 1;
+  display: none;
 }
 
 .hero__copy {
@@ -649,10 +637,7 @@ body.is-open .ch--trk {
 }
 
 .hero__hint-line {
-  width: 1px;
-  height: 44px;
-  background: linear-gradient(180deg, transparent, rgba(251, 248, 241, .9));
-  animation: hintDrop 2.2s var(--ease-soft) infinite;
+  display: none;
 }
 
 @keyframes hintIn {
