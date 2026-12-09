@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Myriame &amp; Youssef — Save the Date</title>
+<meta name="description" content="Save the Date — Myriame & Youssef, 29, 30 & 31 octobre 2027 à Monastir." />
+<meta name="theme-color" content="#F5F3EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="img/hero.webp" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-sealed">
+
+<!-- ============ AMBIANCE ============ -->
+<div class="ambience" aria-hidden="true">
+  <div class="petals" id="petals"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- ============ 1. ENVELOPPE BLANCHE & FOND ROSES OLIVE ============ -->
+<div class="gate gate--roses" id="gate">
+  <div class="gate__roses-bg" aria-hidden="true"></div>
+  <div class="gate__scrim" aria-hidden="true"></div>
+
+  <div class="gate__content">
+    <p class="gate__top-kicker" data-gate-item>Save the Date</p>
+    <p class="gate__couple" data-gate-item>Myriame &amp; Youssef</p>
+
+    <button class="envelope-trigger" id="openBtn" type="button" aria-label="Ouvrir l'invitation">
+      <img
+        src="img/enveloppe-roses.png"
+        alt="Enveloppe blanche fleurie avec cachet de cire vert olive"
+        class="envelope-trigger__img"
+      />
+    </button>
+
+    <p class="gate__bottom-cue" data-gate-item>Toucher l&rsquo;enveloppe pour ouvrir</p>
+  </div>
+</div>
+
+<!-- ============ 2. VOILAGES & LANTERNES ============ -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="voilage voilage--left"></div>
+  <div class="voilage voilage--right"></div>
+  <div class="lantern lantern--left"></div>
+  <div class="lantern lantern--right"></div>
+</div>
+
+<main class="page" id="page">
+
+  <!-- ============ 3. HERO ANIMÉ ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__frame" data-parallax="0.18">
+      <div class="hero__art">
+        <div class="hero__wash"></div>
+        <img class="hero__img" src="img/hero.webp" alt="" fetchpriority="high" decoding="async" width="1920" height="1080" />
+      </div>
+      <div class="hero__scrim"></div>
+      <span class="hero__seam"></span>
+    </div>
+
+    <div class="hero__copy">
+      <p class="hero__eyebrow" data-letters>Save the Date</p>
+      <h1 class="hero__names">
+        <span class="hero__name" data-letters-script>Myriame</span>
+        <span class="hero__amp">&amp;</span>
+        <span class="hero__name" data-letters-script>Youssef</span>
+      </h1>
+      <p class="hero__subline">29, 30 &amp; 31 Octobre 2027 &middot; Monastir</p>
+    </div>
+
+    <span class="hero__hint" aria-hidden="true"><span class="hero__hint-line"></span>Défiler</span>
+  </section>
+
+  <!-- ============ 4. COMPTE À REBOURS ============ -->
+  <section class="band band--tight countdown" id="countdown">
+    <p class="kicker" data-reveal>Compte à rebours</p>
+    <h2 class="heading" data-reveal style="--d:.06s">Jusqu&rsquo;au 29 octobre 2027</h2>
+    <div class="rule" data-reveal style="--d:.12s"><span class="rule__line"></span><svg class="rule__mark" viewBox="0 0 40 16" aria-hidden="true"><path d="M20 2c3 4 6 5 10 6-4 1-7 2-10 6-3-4-6-5-10-6 4-1 7-2 10-6Z" fill="currentColor" opacity=".55"/></svg><span class="rule__line"></span></div>
+
+    <ul class="clock" id="clock" data-reveal style="--d:.18s">
+      <li class="clock__unit"><span class="clock__val" data-unit="days">00</span><span class="clock__label">Jours</span></li>
+      <li class="clock__sep" aria-hidden="true">:</li>
+      <li class="clock__unit"><span class="clock__val" data-unit="hours">00</span><span class="clock__label">Heures</span></li>
+      <li class="clock__sep" aria-hidden="true">:</li>
+      <li class="clock__unit"><span class="clock__val" data-unit="minutes">00</span><span class="clock__label">Minutes</span></li>
+      <li class="clock__sep" aria-hidden="true">:</li>
+      <li class="clock__unit"><span class="clock__val" data-unit="seconds">00</span><span class="clock__label">Secondes</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ 5. PLATEAU (IMAGE FIXE) ============ -->
+  <section class="band band--tight plato-section" id="plato">
+    <figure class="plato-box" data-reveal="wipe">
+      <img
+        src="img/plato.png"
+        alt="Cadre et message des mariés Myriame et Youssef pour Monastir"
+        class="plato-img"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </section>
+
+  <!-- ============ 6. CHRONOLOGIE / PROGRAMME ============ -->
+  <section class="band schedule" id="programme">
+    <p class="kicker" data-reveal>Monastir &middot; 29, 30 &amp; 31 Octobre 2027</p>
+    <h2 class="heading heading--script" data-reveal style="--d:.06s">Le programme en bref</h2>
+    <div class="rule" data-reveal style="--d:.12s"><span class="rule__line"></span><svg class="rule__mark" viewBox="0 0 40 16" aria-hidden="true"><path d="M20 2c3 4 6 5 10 6-4 1-7 2-10 6-3-4-6-5-10-6 4-1 7-2 10-6Z" fill="currentColor" opacity=".55"/></svg><span class="rule__line"></span></div>
+
+    <ol class="timeline" id="timeline">
+      <span class="timeline__track" aria-hidden="true"><span class="timeline__fill" id="timelineFill"></span></span>
+
+      <li class="timeline__item" data-reveal>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <time>29 Octobre</time>
+        <div class="timeline__content">
+          <h3>Hamam</h3>
+          <p>Hamam traditionnel dans l&rsquo;apr&egrave;s-midi</p>
+        </div>
+      </li>
+
+      <li class="timeline__item" data-reveal style="--d:.05s">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <time>29 Octobre</time>
+        <div class="timeline__content">
+          <h3>Couscous</h3>
+          <p>D&eacute;jeuner traditionnel monastirien</p>
+        </div>
+      </li>
+
+      <li class="timeline__item" data-reveal style="--d:.1s">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <time>30 Octobre</time>
+        <div class="timeline__content">
+          <h3>Henna Sghira</h3>
+          <p>Petite henna le soir &agrave; la maison, o&ugrave; on met du henn&eacute; sur la mari&eacute;e</p>
+        </div>
+      </li>
+
+      <li class="timeline__item" data-reveal style="--d:.15s">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <time>31 Octobre</time>
+        <div class="timeline__content">
+          <h3>Stadhia</h3>
+          <p>Petit brunch o&ugrave; l&rsquo;on enfile son d&eacute;guisement le plus fun</p>
+        </div>
+      </li>
+
+      <li class="timeline__item" data-reveal style="--d:.2s">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <time>31 Octobre</time>
+        <div class="timeline__content">
+          <h3>Henna Kbira</h3>
+          <p>Grande henna le soir, avec les tenues traditionnelles</p>
+        </div>
+      </li>
+
+      <li class="timeline__item" data-reveal style="--d:.25s">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <time>31 Octobre</time>
+        <div class="timeline__content">
+          <h3>Cl&ocirc;ture</h3>
+          <p>&Agrave; la suite de la grande henna, Youssef vient chercher Myriame, et la soir&eacute;e se prolonge en musique avec le DJ</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ 7. CLÔTURE ============ -->
+  <footer class="footer">
+    <p class="footer__line">Nous esp&eacute;rons &agrave; tr&egrave;s bient&ocirc;t</p>
+    <p class="footer__names">Myriame &amp; Youssef</p>
+    <span class="footer__star" aria-hidden="true">&#10022;</span>
+    <p class="footer__date">29, 30 &amp; 31 Octobre 2027 &middot; Monastir</p>
+  </footer>
+
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
