@@ -1,37 +1,36 @@
 /* =============================================================================
-   Adrian & Celeste — interaction and motion controller
-   No dependencies. Every effect degrades gracefully without JS.
+   Myriame & Youssef — Save the Date controller
    ============================================================================= */
 (function () {
   'use strict';
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WEDDING = new Date('2026-09-12T14:30:00+02:00');
+  var WEDDING = new Date('2027-10-29T00:00:00+01:00');
 
   /* ---------------------------------------------------------------------------
-     Petals: drifting rose petals in the ambient layer
+     Petals
      --------------------------------------------------------------------------- */
   function seedPetals() {
     var host = document.getElementById('petals');
     if (!host || reduced) return;
-    var count = window.innerWidth < 700 ? 10 : 18;
+    var count = window.innerWidth < 700 ? 10 : 16;
     var frag = document.createDocumentFragment();
     for (var i = 0; i < count; i++) {
       var p = document.createElement('span');
       p.className = 'petal';
       p.style.left = (Math.random() * 100).toFixed(2) + '%';
-      p.style.setProperty('--w', (7 + Math.random() * 11).toFixed(1) + 'px');
-      p.style.setProperty('--x', (Math.random() * 220 - 110).toFixed(0) + 'px');
-      p.style.setProperty('--t', (13 + Math.random() * 16).toFixed(1) + 's');
-      p.style.setProperty('--delay', (-Math.random() * 22).toFixed(1) + 's');
-      p.style.setProperty('--o', (0.25 + Math.random() * 0.4).toFixed(2));
+      p.style.setProperty('--w', (7 + Math.random() * 10).toFixed(1) + 'px');
+      p.style.setProperty('--x', (Math.random() * 200 - 100).toFixed(0) + 'px');
+      p.style.setProperty('--t', (13 + Math.random() * 15).toFixed(1) + 's');
+      p.style.setProperty('--delay', (-Math.random() * 20).toFixed(1) + 's');
+      p.style.setProperty('--o', (0.22 + Math.random() * 0.35).toFixed(2));
       frag.appendChild(p);
     }
     host.appendChild(frag);
   }
 
   /* ---------------------------------------------------------------------------
-     Split headline text into per-character spans with staggered delays
+     Split headline text into per-character spans
      --------------------------------------------------------------------------- */
   function splitText(el, base, step, tracked) {
     var text = el.textContent;
@@ -49,15 +48,15 @@
 
   function prepareHeroType() {
     var eyebrow = document.querySelector('[data-letters]');
-    if (eyebrow) splitText(eyebrow, 0.85, 0.028, true);
+    if (eyebrow) splitText(eyebrow, 0.55, 0.025, true);
     var names = document.querySelectorAll('[data-letters-script]');
     for (var i = 0; i < names.length; i++) {
-      splitText(names[i], 1.15 + i * 0.55, 0.062, false);
+      splitText(names[i], 0.8 + i * 0.45, 0.055, false);
     }
   }
 
   /* ---------------------------------------------------------------------------
-     The gate: envelope opens, curtains part, columns slide in
+     Olive envelope gate -> voilages & lanternes
      --------------------------------------------------------------------------- */
   function openGate() {
     var gate = document.getElementById('gate');
@@ -65,30 +64,27 @@
 
     gate.classList.add('is-opening');
 
-    // The paper tears away first, then the stage takes over.
     window.setTimeout(function () {
       gate.classList.add('is-done');
       document.body.classList.remove('is-sealed');
       document.body.classList.add('is-open');
       window.scrollTo(0, 0);
-    }, reduced ? 60 : 1150);
+    }, reduced ? 60 : 1050);
 
-    // Once the curtains have finished travelling, retire the stage layer so it
-    // stops sitting over the page and swallowing pointer events.
     window.setTimeout(function () {
       document.body.classList.add('stage-retired');
       var stage = document.getElementById('stage');
       if (stage) stage.style.display = 'none';
-    }, reduced ? 200 : 4400);
+    }, reduced ? 200 : 3200);
   }
 
   function wireGate() {
-    var seal = document.getElementById('seal');
+    var openBtn = document.getElementById('openBtn');
     var gate = document.getElementById('gate');
-    if (!seal || !gate) return;
-    seal.addEventListener('click', openGate);
+    if (!gate) return;
+    if (openBtn) openBtn.addEventListener('click', openGate);
     gate.addEventListener('click', function (e) {
-      if (e.target !== seal) openGate();
+      if (e.target !== openBtn) openGate();
     });
     document.addEventListener('keydown', function (e) {
       if (document.body.classList.contains('is-sealed') &&
@@ -101,14 +97,6 @@
 
   /* ---------------------------------------------------------------------------
      Scroll reveals
-
-     Driven by geometry rather than IntersectionObserver. An earlier version
-     observed the elements directly, which deadlocked the `wipe` variant: its
-     resting state is clip-path: inset(0 0 100% 0), Chrome folds an element's
-     own clip into its intersection rectangle, so a clipped element reports
-     zero intersection and never earns the class that would unclip it.
-     Measuring the layout box sidesteps that entirely, and it degrades to
-     "everything visible" if anything here throws.
      --------------------------------------------------------------------------- */
   var revealQueue = [];
 
@@ -119,9 +107,7 @@
     for (var i = 0; i < revealQueue.length; i++) {
       var el = revealQueue[i];
       var r = el.getBoundingClientRect();
-      // visible once its top edge has risen above 88% of the viewport, or if
-      // it straddles the viewport entirely (taller than the screen)
-      if (r.top < vh * 0.88 && r.bottom > 0) {
+      if (r.top < vh * 0.9 && r.bottom > 0) {
         el.classList.add('in');
       } else {
         still.push(el);
@@ -137,7 +123,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     Countdown, with a roll animation on each digit change
+     Countdown -> 29 octobre 2027
      --------------------------------------------------------------------------- */
   function wireCountdown() {
     var fields = {};
@@ -152,8 +138,8 @@
       var s = Math.floor(diff / 1000);
       var next = {
         days: pad(Math.floor(s / 86400)),
-        hours: pad(Math.floor(s % 86400 / 3600)),
-        minutes: pad(Math.floor(s % 3600 / 60)),
+        hours: pad(Math.floor((s % 86400) / 3600)),
+        minutes: pad(Math.floor((s % 3600) / 60)),
         seconds: pad(s % 60)
       };
       Object.keys(next).forEach(function (key) {
@@ -162,7 +148,7 @@
         el.textContent = next[key];
         if (reduced) return;
         el.classList.remove('tick');
-        void el.offsetWidth;           // restart the animation
+        void el.offsetWidth;
         el.classList.add('tick');
       });
     }
@@ -172,7 +158,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     Parallax + timeline draw, driven by one rAF-throttled scroll loop
+     Parallax + timeline draw
      --------------------------------------------------------------------------- */
   function wireScrollMotion() {
     var layers = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
@@ -214,82 +200,6 @@
     frame();
   }
 
-  /* ---------------------------------------------------------------------------
-     RSVP form
-     --------------------------------------------------------------------------- */
-  function wireForm() {
-    var form = document.getElementById('rsvpForm');
-    if (!form) return;
-
-    var conditional = document.getElementById('ifYes');
-    var errorBox = document.getElementById('formError');
-    var thanks = document.getElementById('thanks');
-    var thanksNote = document.getElementById('thanksNote');
-    var counter = document.getElementById('guestCount');
-    var guests = 1;
-
-    function setConditional() {
-      var yes = form.querySelector('input[name="attending"][value="yes"]');
-      conditional.classList.toggle('open', !!(yes && yes.checked));
-    }
-
-    form.addEventListener('change', function (e) {
-      if (e.target.name === 'attending') {
-        setConditional();
-        errorBox.hidden = true;
-      }
-    });
-
-    form.addEventListener('click', function (e) {
-      var btn = e.target.closest('.stepper__btn');
-      if (!btn) return;
-      guests = Math.min(12, Math.max(1, guests + Number(btn.dataset.step)));
-      counter.textContent = String(guests);
-      if (reduced) return;
-      counter.classList.remove('tick');
-      void counter.offsetWidth;
-      counter.classList.add('tick');
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var attending = form.querySelector('input[name="attending"]:checked');
-
-      if (!attending) {
-        errorBox.textContent = 'Please let us know whether you can join us.';
-        errorBox.hidden = false;
-        return;
-      }
-      if (attending.value === 'yes' &&
-          !form.querySelector('input[name="events"]:checked')) {
-        errorBox.textContent = 'Please choose at least one event to attend.';
-        errorBox.hidden = false;
-        return;
-      }
-
-      errorBox.hidden = true;
-      thanksNote.textContent = attending.value === 'yes'
-        ? 'We cannot wait to celebrate with you. Details will follow by email.'
-        : 'We will miss you, and we are grateful you told us.';
-
-      form.style.transition = 'opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1)';
-      form.style.opacity = '0';
-      form.style.transform = 'translateY(-14px)';
-      window.setTimeout(function () {
-        form.hidden = true;
-        thanks.hidden = false;
-      }, reduced ? 20 : 480);
-
-      // A real deployment posts here. Left deliberately local.
-      // fetch('/api/rsvp', { method: 'POST', body: new FormData(form) });
-    });
-
-    setConditional();
-  }
-
-  /* ---------------------------------------------------------------------------
-     Boot
-     --------------------------------------------------------------------------- */
   seedPetals();
   prepareHeroType();
   wireGate();
@@ -297,5 +207,4 @@
   if (reduced) revealQueue = [];
   wireCountdown();
   wireScrollMotion();
-  wireForm();
 })();
